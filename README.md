@@ -74,9 +74,7 @@ Paste this JSON directly onto an n8n canvas to test **Tweet > Search**, then att
         "operation": "search",
         "searchText": "n8n",
         "limit": 20,
-        "additionalFields": {
-          "top": false
-        }
+        "additionalFields": {}
       },
       "id": "twitter-scraper-1",
       "name": "Twitter Scraper",
@@ -103,7 +101,7 @@ Paste this JSON directly onto an n8n canvas to test **Tweet > Search**, then att
 
 ## Supported operations
 
-The node exposes 10 operations across two resources (`Tweet` and `User`). Tweet targets accept either a numeric Tweet ID or a full tweet URL.
+The node exposes 10 operations across two resources (`Tweet` and `User`). Tweet targets accept either a numeric Tweet ID or a `twitter.com` status URL.
 
 ### Tweet operations
 
@@ -116,7 +114,7 @@ The node exposes 10 operations across two resources (`Tweet` and `User`). Tweet 
 | **Unretweet** | `tweetId` (ID or URL) | Action status |
 | **Like** | `tweetId` (ID or URL) | Action status |
 | **Unlike** | `tweetId` (ID or URL) | Action status |
-| **Search** | `searchText`, `limit` (default `20`), optional `startTime`, `endTime`, `fromUsers` (comma-separated without `@`), `top` (default `true`) | Array of tweet objects |
+| **Search** | `searchText`, `limit` (default `20`), optional `startTime`, `endTime`, `fromUsers` (comma-separated without `@`) | Array of tweet objects |
 
 ### User operations
 
@@ -174,6 +172,7 @@ n8n start
 
 - Unverified community nodes run on self-hosted n8n instances and are not installable on managed n8n Cloud.
 - Because `rettiwt-api` interacts with X's web interface, upstream endpoint or cookie-format changes on X can require updating `rettiwt-api` and refreshing your API key.
+- URL-mode tweet locators match `twitter.com/<user>/status/<id>` URLs (use the numeric Tweet ID directly if copying an `x.com` link).
 - Aggressive polling from a single IP can trigger X rate limits. Use a reasonable schedule interval or configure the optional `Proxy URL` field.
 
 ## License
